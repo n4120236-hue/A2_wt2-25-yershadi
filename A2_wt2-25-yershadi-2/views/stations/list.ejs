@@ -1,0 +1,95 @@
+<%- include('../partials/header') %>
+<div class="page-title">
+  <h1>Stations</h1>
+  <a class="btn" href="/stations/new">+ Add station</a>
+</div>
+
+<form class="card filters" method="GET" action="/stations">
+  <div class="field">
+    <label for="q">Search</label>
+    <input id="q" name="q" type="search" value="<%= query.q %>" placeholder="station name…" />
+  </div>
+  <div class="field">
+    <label for="isActive">Active</label>
+    <select id="isActive" name="isActive">
+      <option value="">All</option>
+      <option value="true" <%= query.isActive === "true" ? "selected" : "" %>>Active only</option>
+      <option value="false" <%= query.isActive === "false" ? "selected" : "" %>>Inactive only</option>
+    </select>
+  </div>
+  <div class="field">
+    <label for="sort">Sort by</label>
+    <select id="sort" name="sort">
+      <% sortFields.forEach((f) => { %>
+        <option value="<%= f %>" <%= query.sort === f ? "selected" : "" %>><%= f %></option>
+      <% }) %>
+    </select>
+  </div>
+  <div class="field">
+    <label for="order">Order</label>
+    <select id="order" name="order">
+      <option value="asc" <%= query.order === "asc" ? "selected" : "" %>>ascending</option>
+      <option value="desc" <%= query.order === "desc" ? "selected" : "" %>>descending</option>
+    </select>
+  </div>
+  <div class="field">
+    <label for="limit">Per page</label>
+    <select id="limit" name="limit">
+      <% [5, 10, 20, 50].forEach((n) => { %>
+        <option value="<%= n %>" <%= limit === n ? "selected" : "" %>><%= n %></option>
+      <% }) %>
+    </select>
+  </div>
+  <div class="field field--actions">
+    <button class="btn" type="submit">Apply</button>
+    <a class="btn-secondary" href="/stations">Reset</a>
+  </div>
+</form>
+
+<section class="card">
+  <p class="muted"><%= total %> station(s) found</p>
+  <% if (items.length === 0) { %>
+    <p>No stations match your filters.</p>
+  <% } else { %>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th><th>Location</th><th>Bikes</th><th>Active</th><th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% items.forEach((s) => { %>
+            <tr>
+              <td><a href="/stations/<%= s.id %>"><%= s.name %></a></td>
+              <td><%= s.latitude %>, <%= s.longitude %></td>
+              <td><%= s.availableBikes %> / <%= s.capacity %></td>
+              <td><span class="badge <%= s.isActive ? "badge--active" : "badge--closed" %>"><%= s.isActive ? "active" : "inactive" %></span></td>
+              <td class="actions">
+                <a href="/stations/<%= s.id %>/edit">Edit</a>
+                <form method="POST" action="/stations/<%= s.id %>/delete" data-confirm="Delete this station?">
+                  <button type="submit" class="link-danger">Delete</button>
+                </form>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  <% } %>
+
+  <nav class="pagination" aria-label="Pagination">
+    <% if (page > 1) { %>
+      <a class="btn-secondary" href="<%= pageLink(page - 1) %>">← Previous</a>
+    <% } else { %>
+      <span class="btn-secondary is-disabled">← Previous</span>
+    <% } %>
+    <span class="muted">Page <%= page %> of <%= totalPages %></span>
+    <% if (page < totalPages) { %>
+      <a class="btn-secondary" href="<%= pageLink(page + 1) %>">Next →</a>
+    <% } else { %>
+      <span class="btn-secondary is-disabled">Next →</span>
+    <% } %>
+  </nav>
+</section>
+<%- include('../partials/footer') %>

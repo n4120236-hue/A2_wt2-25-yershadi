@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= typeof title !== "undefined" ? title + " · " : "" %>City Bike Sharing</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="/">🚲 City Bike Sharing</a>
+      <nav aria-label="Main">
+        <a href="/stations">Stations</a>
+        <a href="/stations/new">Add station</a>
+        <a href="/calculator">Calculator</a>
+        <a href="/about">About</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <% if (typeof flash !== "undefined" && flash) { %>
+      <p class="flash" role="status"><%= flash %></p>
+    <% } %>

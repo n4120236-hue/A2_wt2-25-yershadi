@@ -1,0 +1,112 @@
+[
+  {
+    "id": "2c6a5a18-33f6-493b-bfe5-bcf024992f67",
+    "name": "EXPO Central Plaza",
+    "latitude": 51.0894,
+    "longitude": 71.4165,
+    "capacity": 20,
+    "availableBikes": 14,
+    "isActive": true,
+    "createdAt": "2026-12-01T09:00:00.000Z",
+    "updatedAt": "2026-12-01T09:00:00.000Z"
+  },
+  {
+    "id": "4c9ab5c7-2d4f-4576-a7b2-235fbd46e2e3",
+    "name": "Baiterek Tower",
+    "latitude": 51.1283,
+    "longitude": 71.4305,
+    "capacity": 24,
+    "availableBikes": 18,
+    "isActive": true,
+    "createdAt": "2026-12-02T09:00:00.000Z",
+    "updatedAt": "2026-12-02T09:00:00.000Z"
+  },
+  {
+    "id": "32709cb6-5dbc-4ea6-af12-0daf34f4ee4f",
+    "name": "Khan Shatyr",
+    "latitude": 51.1327,
+    "longitude": 71.4033,
+    "capacity": 18,
+    "availableBikes": 5,
+    "isActive": true,
+    "createdAt": "2026-12-03T09:00:00.000Z",
+    "updatedAt": "2026-12-03T09:00:00.000Z"
+  },
+  {
+    "id": "62bab3d3-44ae-4380-b089-56611f064a24",
+    "name": "Astana Opera",
+    "latitude": 51.1236,
+    "longitude": 71.4046,
+    "capacity": 12,
+    "availableBikes": 0,
+    "isActive": true,
+    "createdAt": "2026-12-04T09:00:00.000Z",
+    "updatedAt": "2026-12-04T09:00:00.000Z"
+  },
+  {
+    "id": "ff11a3c8-1f7c-4b2e-bf6e-88b69eb34062",
+    "name": "Nazarbayev University",
+    "latitude": 51.0905,
+    "longitude": 71.3975,
+    "capacity": 30,
+    "availableBikes": 22,
+    "isActive": true,
+    "createdAt": "2026-12-05T09:00:00.000Z",
+    "updatedAt": "2026-12-05T09:00:00.000Z"
+  },
+  {
+    "id": "f9058ce5-0873-4a40-a291-d9d53eb9374e",
+    "name": "Mega Silk Way",
+    "latitude": 51.0888,
+    "longitude": 71.4036,
+    "capacity": 40,
+    "availableBikes": 40,
+    "isActive": true,
+    "createdAt": "2026-12-06T09:00:00.000Z",
+    "updatedAt": "2026-12-06T09:00:00.000Z"
+  },
+  {
+    "id": "0b16a5df-6e3e-4069-a30a-6a8033a9f99b",
+    "name": "Esil Embankment",
+    "latitude": 51.145,
+    "longitude": 71.429,
+    "capacity": 14,
+    "availableBikes": 9,
+    "isActive": true,
+    "createdAt": "2026-12-07T09:00:00.000Z",
+    "updatedAt": "2026-12-07T09:00:00.000Z"
+  },
+  {
+    "id": "ded28b0f-4b1e-4355-86e3-aca77cdcb24c",
+    "name": "Triumph of Astana",
+    "latitude": 51.1219,
+    "longitude": 71.4264,
+    "capacity": 15,
+    "availableBikes": 3,
+    "isActive": true,
+    "createdAt": "2026-12-08T09:00:00.000Z",
+    "updatedAt": "2026-12-08T09:00:00.000Z"
+  },
+  {
+    "id": "f19f1fcf-876f-4adf-af65-372e13669415",
+    "name": "Nurly Zhol Railway Station",
+    "latitude": 51.174,
+    "longitude": 71.413,
+    "capacity": 22,
+    "availableBikes": 0,
+    "isActive": false,
+    "createdAt": "2026-12-01T09:00:00.000Z",
+    "updatedAt": "2026-12-01T09:00:00.000Z"
+  },
+  {
+    "id": "e6089a76-4047-4047-b7c5-89b944873b19",
+    "name": "Nurassyl Yershadi Test Station",
+    "latitude": 51.1605,
+    "longitude": 71.4704,
+    "capacity": 10,
+    "availableBikes": 6,
+    "isActive": true,
+    "createdAt": "2026-12-02T09:00:00.000Z",
+    "updatedAt": "2026-12-02T09:00:00.000Z"
+  }
+]

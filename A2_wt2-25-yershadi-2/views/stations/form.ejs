@@ -1,0 +1,77 @@
+<%- include('../partials/header') %>
+<%
+  const fieldErrors = (name) => errors.filter((e) => e.field === name);
+  const generalErrors = errors.filter((e) => !e.field);
+  const v = (name) => (values[name] === undefined || values[name] === null ? "" : values[name]);
+%>
+<h1><%= title %></h1>
+
+<% if (errors.length > 0) { %>
+  <section class="card error-card" role="alert">
+    <h2>Please fix the following:</h2>
+    <ul>
+      <% errors.forEach((e) => { %><li><%= e.message %></li><% }) %>
+    </ul>
+  </section>
+<% } %>
+
+<form class="card form" method="POST" action="<%= formAction %>" novalidate>
+  <div class="field">
+    <label for="name">Name (unique)</label>
+    <input id="name" name="name" type="text" required
+           minlength="<%= schema.name.min %>" maxlength="<%= schema.name.max %>"
+           value="<%= v('name') %>" />
+    <% fieldErrors("name").forEach((e) => { %><p class="field-error"><%= e.message %></p><% }) %>
+  </div>
+
+  <div class="grid-2">
+    <div class="field">
+      <label for="latitude">Latitude (−90 … 90)</label>
+      <input id="latitude" name="latitude" type="number" step="any" required
+             min="<%= schema.latitude.min %>" max="<%= schema.latitude.max %>"
+             value="<%= v('latitude') %>" />
+      <% fieldErrors("latitude").forEach((e) => { %><p class="field-error"><%= e.message %></p><% }) %>
+    </div>
+
+    <div class="field">
+      <label for="longitude">Longitude (−180 … 180)</label>
+      <input id="longitude" name="longitude" type="number" step="any" required
+             min="<%= schema.longitude.min %>" max="<%= schema.longitude.max %>"
+             value="<%= v('longitude') %>" />
+      <% fieldErrors("longitude").forEach((e) => { %><p class="field-error"><%= e.message %></p><% }) %>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="field">
+      <label for="capacity">Capacity (<%= schema.capacity.min %>–<%= schema.capacity.max %>)</label>
+      <input id="capacity" name="capacity" type="number" step="1" required
+             min="<%= schema.capacity.min %>" max="<%= schema.capacity.max %>"
+             value="<%= v('capacity') %>" />
+      <% fieldErrors("capacity").forEach((e) => { %><p class="field-error"><%= e.message %></p><% }) %>
+    </div>
+
+    <div class="field">
+      <label for="availableBikes">Available bikes (0 … capacity)</label>
+      <input id="availableBikes" name="availableBikes" type="number" step="1" required
+             min="<%= schema.availableBikes.min %>" max="<%= schema.availableBikes.max %>"
+             value="<%= v('availableBikes') %>" />
+      <% fieldErrors("availableBikes").forEach((e) => { %><p class="field-error"><%= e.message %></p><% }) %>
+    </div>
+  </div>
+
+  <div class="field">
+    <label for="isActive">Active</label>
+    <select id="isActive" name="isActive" required>
+      <option value="true" <%= String(v('isActive')) === "true" ? "selected" : "" %>>Yes — active</option>
+      <option value="false" <%= String(v('isActive')) === "false" ? "selected" : "" %>>No — inactive</option>
+    </select>
+    <% fieldErrors("isActive").forEach((e) => { %><p class="field-error"><%= e.message %></p><% }) %>
+  </div>
+
+  <div class="row">
+    <button class="btn" type="submit"><%= mode === "create" ? "Create station" : "Save changes" %></button>
+    <a class="btn-secondary" href="/stations">Cancel</a>
+  </div>
+</form>
+<%- include('../partials/footer') %>

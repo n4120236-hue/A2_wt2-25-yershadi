@@ -1,0 +1,25 @@
+<%- include('../partials/header') %>
+<section class="card">
+  <div class="page-title">
+    <h1><%= station.name %></h1>
+    <span class="badge <%= station.isActive ? "badge--active" : "badge--closed" %>"><%= station.isActive ? "active" : "inactive" %></span>
+  </div>
+  <dl class="details">
+    <dt>Latitude</dt><dd><%= station.latitude %></dd>
+    <dt>Longitude</dt><dd><%= station.longitude %></dd>
+    <dt>Capacity</dt><dd><%= station.capacity %></dd>
+    <dt>Available bikes</dt><dd><%= station.availableBikes %></dd>
+    <dt>Active</dt><dd><%= station.isActive ? "yes" : "no" %></dd>
+    <dt>ID</dt><dd><code><%= station.id %></code></dd>
+    <dt>Created</dt><dd><%= station.createdAt %></dd>
+    <dt>Updated</dt><dd><%= station.updatedAt %></dd>
+  </dl>
+  <div class="row">
+    <a class="btn" href="/stations/<%= station.id %>/edit">Edit</a>
+    <form method="POST" action="/stations/<%= station.id %>/delete" data-confirm="Delete this station?">
+      <button type="submit" class="btn-danger">Delete</button>
+    </form>
+    <a class="btn-secondary" href="/stations">← Back to list</a>
+  </div>
+</section>
+<%- include('../partials/footer') %>
