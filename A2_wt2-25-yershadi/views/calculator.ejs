@@ -1,0 +1,57 @@
+<%- include('partials/header') %>
+<%
+  const val = (n) => (values[n] === undefined ? "" : values[n]);
+  const plan = val("plan") || "subscription";
+  const LABELS = {
+    pay_as_you_go: "Pay-as-you-go (200 KZT + 30 KZT/min)",
+    day_pass: "Day pass (first 60 min free, then 20 KZT/min)",
+    subscription: "Subscription (first 45 min free, then 15 KZT/min)",
+  };
+  const isPlan = (...names) => names.includes(plan) ? "selected" : "";
+%>
+<h1>Ride calculator</h1>
+<p class="muted">Fare across three plans and CO₂ saved (distance × 120 g).</p>
+
+<% if (errors.length > 0) { %>
+  <section class="card error-card" role="alert">
+    <h2>Input errors</h2>
+    <ul><% errors.forEach((e) => { %><li><%= e %></li><% }) %></ul>
+  </section>
+<% } %>
+
+<% if (result) { %>
+  <section class="card result-card" aria-live="polite">
+    <h2>Result</h2>
+    <p><strong>Selected plan:</strong> <%= LABELS[result.input.plan] %> — <strong><%= result.selectedPlanFare %> KZT</strong></p>
+    <p><strong>Cheapest:</strong> <%= result.cheapestPlans.map((p) => LABELS[p]).join(", ") %> — <strong><%= result.cheapestFare %> KZT</strong></p>
+    <p><strong>CO₂ saved:</strong> <%= result.co2SavedGrams %> g (<%= (result.co2SavedGrams / 1000).toFixed(3) %> kg)</p>
+    <ul>
+      <li>Pay-as-you-go: <strong><%= result.fares.pay_as_you_go %> KZT</strong></li>
+      <li>Day pass: <strong><%= result.fares.day_pass %> KZT</strong></li>
+      <li>Subscription: <strong><%= result.fares.subscription %> KZT</strong></li>
+    </ul>
+  </section>
+<% } %>
+
+<form class="card form" method="POST" action="/calculator" novalidate>
+  <div class="field">
+    <label for="minutes">Ride duration (minutes)</label>
+    <input id="minutes" name="minutes" type="number" step="any" min="0" max="10080" required
+           value="<%= val('minutes') %>" placeholder="e.g. 50" />
+  </div>
+  <div class="field">
+    <label for="distance">Distance (km)</label>
+    <input id="distance" name="distance" type="number" step="any" min="0" max="1000" required
+           value="<%= val('distance') %>" placeholder="e.g. 5" />
+  </div>
+  <div class="field">
+    <label for="plan">Tariff plan</label>
+    <select id="plan" name="plan">
+      <option value="pay-as-you-go" <%= isPlan("pay-as-you-go", "pay_as_you_go") %>><%= LABELS.pay_as_you_go %></option>
+      <option value="day-pass" <%= isPlan("day-pass", "day_pass") %>><%= LABELS.day_pass %></option>
+      <option value="subscription" <%= isPlan("subscription") %>><%= LABELS.subscription %></option>
+    </select>
+  </div>
+  <button class="btn" type="submit">Calculate</button>
+</form>
+<%- include('partials/footer') %>
